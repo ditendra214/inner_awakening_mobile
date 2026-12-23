@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FITHUB ARENA</string>
+    <string name="title_activity_main">FITHUB ARENA</string>
+    <string name="package_name">com.innerawakening.fithub</string>
+    <string name="custom_url_scheme">com.innerawakening.fithub</string>
+</resources>
