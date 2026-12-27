@@ -22,11 +22,19 @@ import { NotificationModal } from './components/NotificationModal';
 import { OnboardingModal } from './components/OnboardingModal';
 
 const SubPageWrapper = ({ children }) => (
-  <div className="w-full h-full overflow-y-auto bg-[#05070e] p-4">
+  <div
+    className="w-full h-full overflow-y-auto bg-[#05070e]"
+    style={{
+      paddingTop: 'max(1rem, env(safe-area-inset-top, 0px))',
+      paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+      paddingLeft: 'max(0.75rem, env(safe-area-inset-left, 0px))',
+      paddingRight: 'max(0.75rem, env(safe-area-inset-right, 0px))'
+    }}
+  >
     <div className="max-w-5xl mx-auto">
       <button
         onClick={() => navigationManager.goBack()}
-        className="mb-4 px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-amber-300 hover:border-amber-500/60 font-cyber text-xs font-bold uppercase transition-colors"
+        className="mb-3 min-h-[40px] px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-amber-300 hover:border-amber-500/60 font-cyber text-xs font-bold uppercase transition-colors"
       >
         ← BACK TO LOBBY
       </button>
@@ -63,10 +71,10 @@ const GameClientViewport = () => {
   };
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-[#03060f] text-slate-100 flex flex-col font-sans select-none relative">
+    <div className="w-full h-[100dvh] min-h-0 overflow-hidden bg-[#03060f] text-slate-100 flex flex-col font-sans select-none relative">
       
       {/* Active Screen Router */}
-      <main className="w-full h-full flex-1 relative overflow-hidden">
+      <main className="w-full h-full flex-1 min-h-0 relative overflow-hidden">
         {currentPage === 'lobby' && (
           <GameLobbyView />
         )}

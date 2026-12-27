@@ -276,6 +276,7 @@ export default function ResearchPage() {
   } = useGame();
 
   const [selectedId, setSelectedId] = useState('res_core');
+  const [mobileTab, setMobileTab] = useState('tree'); // 'protein' | 'tree' | 'details'
   const [search, setSearch] = useState('');
   const [notice, setNotice] = useState(null);
 
@@ -497,6 +498,7 @@ export default function ResearchPage() {
         onClick={() => {
           sound.playClick();
           setSelectedId(node.id);
+          if (window.innerWidth < 1024) setMobileTab('details');
         }}
         className={`flex min-h-[165px] w-full flex-col rounded-xl border p-4 text-left transition-all hover:-translate-y-1 ${
           isActive
@@ -542,7 +544,15 @@ export default function ResearchPage() {
   };
 
   return (
-    <main className="relative min-h-full w-full overflow-x-hidden bg-[#050914] text-white">
+    <div
+      className="relative h-full w-full overflow-y-auto overflow-x-hidden bg-[#050914] text-white"
+      style={{
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'env(safe-area-inset-left, 0px)',
+        paddingRight: 'env(safe-area-inset-right, 0px)'
+      }}
+    >
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-cyan-500/[0.06] blur-[120px]" />
@@ -552,7 +562,7 @@ export default function ResearchPage() {
       <div className="relative z-10 mx-auto w-full max-w-[1450px] px-4 py-5 sm:px-6 lg:px-8">
 
         {/* HEADER */}
-        <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-5">
+        <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 pb-3 sm:mb-6 sm:pb-5">
           <div className="flex items-center gap-3">
             <button
               onClick={handleBack}
@@ -588,8 +598,33 @@ export default function ResearchPage() {
           </div>
         </header>
 
+        {/* MOBILE NESTED TABS */}
+        <nav className="mb-4 grid grid-cols-3 gap-1.5 lg:hidden" aria-label="Research sections">
+          <button
+            type="button"
+            className={`fh-tab-btn ${mobileTab === 'tree' ? 'is-active' : ''}`}
+            onClick={() => { sound.playClick(); setMobileTab('tree'); }}
+          >
+            <Brain size={13} /> TREE
+          </button>
+          <button
+            type="button"
+            className={`fh-tab-btn ${mobileTab === 'details' ? 'is-active' : ''}`}
+            onClick={() => { sound.playClick(); setMobileTab('details'); }}
+          >
+            <BookOpen size={13} /> INTEL
+          </button>
+          <button
+            type="button"
+            className={`fh-tab-btn ${mobileTab === 'protein' ? 'is-active' : ''}`}
+            onClick={() => { sound.playClick(); setMobileTab('protein'); }}
+          >
+            <Dna size={13} /> PROTEIN
+          </button>
+        </nav>
+
         {/* RESEARCH OVERVIEW */}
-        <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <section className="mb-4 hidden grid-cols-1 gap-3 sm:mb-6 sm:grid sm:grid-cols-3">
           <div className="rounded-xl border border-white/10 bg-[#0b1424] p-4">
             <Microscope size={17} className="mb-2 text-cyan-300" />
             <p className="text-[9px] font-black text-slate-500">TOTAL NODES</p>
@@ -614,7 +649,7 @@ export default function ResearchPage() {
         </section>
 
         {/* DAILY PROTEIN TRACKER */}
-        <section className="mb-7 overflow-hidden rounded-2xl border border-emerald-400/25 bg-[#0b1720]">
+        <section className={`${mobileTab === 'protein' ? 'block' : 'hidden'} mb-7 overflow-hidden rounded-2xl border border-emerald-400/25 bg-[#0b1720] lg:block`}>
 
           <div className="border-b border-emerald-400/15 bg-emerald-400/[0.05] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -879,7 +914,7 @@ export default function ResearchPage() {
         )}
 
         {/* RESEARCH NETWORK */}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-[#081120]/95 p-4 sm:p-5">
+        <section className={`${mobileTab === 'tree' ? 'block' : 'hidden'} mb-6 rounded-2xl border border-white/10 bg-[#081120]/95 p-4 sm:p-5 lg:block`}>
 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -955,7 +990,7 @@ export default function ResearchPage() {
         </section>
 
         {/* SELECTED RESEARCH DETAILS */}
-        <section className="rounded-2xl border border-cyan-400/20 bg-[#0b1424]/95 p-5">
+        <section className={`${mobileTab === 'details' ? 'block' : 'hidden'} rounded-2xl border border-cyan-400/20 bg-[#0b1424]/95 p-4 sm:p-5 lg:block`}>
           <div className="mb-4 flex items-center gap-2 text-cyan-400">
             <BookOpen size={17} />
             <span className="text-[10px] font-black tracking-[0.2em]">
@@ -1057,6 +1092,6 @@ export default function ResearchPage() {
           </span>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }

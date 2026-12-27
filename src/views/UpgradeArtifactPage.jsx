@@ -78,6 +78,7 @@ export const UpgradeArtifactPage = () => {
     ) || INITIAL_ARTIFACT_CORES[0];
 
   const [selectedId, setSelectedId] = useState(initialTarget?.id);
+  const [mobileTab, setMobileTab] = useState('forge'); // 'forge' | 'cores'
   const [artifact, setArtifact] = useState(initialTarget);
   const [isUpgrading, setIsUpgrading] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -135,6 +136,7 @@ export const UpgradeArtifactPage = () => {
     setArtifact(item);
     setUpgradeSuccess(false);
     setShowConfirmModal(false);
+    if (window.innerWidth < 1024) setMobileTab('forge');
   };
 
   const handleConfirmUpgrade = () => {
@@ -194,7 +196,10 @@ export const UpgradeArtifactPage = () => {
       </div>
 
       {/* HEADER */}
-      <header className="relative z-20 shrink-0 min-h-16 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 border-b border-cyan-400/15 bg-[#070b16]/90 backdrop-blur-xl">
+      <header
+        className="relative z-20 shrink-0 min-h-14 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 border-b border-cyan-400/15 bg-[#070b16]/90 backdrop-blur-xl"
+        style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top, 0px))' }}
+      >
 
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <button
@@ -232,13 +237,19 @@ export const UpgradeArtifactPage = () => {
         </div>
       </header>
 
+      {/* MOBILE NESTED TABS */}
+      <nav className="lg:hidden relative z-20 shrink-0 px-3 py-2 border-b border-cyan-400/15 bg-[#060b16] grid grid-cols-2 gap-2" aria-label="Upgrade sections">
+        <button type="button" className={`fh-tab-btn ${mobileTab === 'forge' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setMobileTab('forge'); }}>FORGE</button>
+        <button type="button" className={`fh-tab-btn ${mobileTab === 'cores' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setMobileTab('cores'); }}>CORES ({ownedArtifacts.length})</button>
+      </nav>
+
       {/* MAIN WORKSHOP */}
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto p-3 sm:p-5">
+      <div className="relative z-10 flex-1 min-h-0 overflow-y-auto p-3 sm:p-5" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))' }}>
 
         <div className="max-w-[1500px] mx-auto grid grid-cols-12 gap-4 lg:gap-5">
 
           {/* LEFT PANEL: FITCOINS */}
-          <aside className="col-span-12 lg:col-span-2 flex flex-row lg:flex-col gap-3">
+          <aside className="hidden lg:flex col-span-12 lg:col-span-2 flex-row lg:flex-col gap-3">
 
             <div className="flex-1 lg:flex-none rounded-2xl border border-amber-400/25 bg-gradient-to-br from-amber-950/40 to-[#0b101e] p-4 shadow-[0_0_25px_rgba(245,158,11,0.05)]">
 
@@ -285,7 +296,7 @@ export const UpgradeArtifactPage = () => {
           </aside>
 
           {/* CENTER: CIRCULAR ENHANCEMENT */}
-          <section className="col-span-12 lg:col-span-7 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#0c1729]/95 via-[#091222]/95 to-[#080c19]/95 p-4 sm:p-6 relative overflow-hidden shadow-[0_15px_60px_rgba(0,0,0,0.3)]">
+          <section className={`${mobileTab === 'forge' ? 'block' : 'hidden'} lg:block col-span-12 lg:col-span-7 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#0c1729]/95 via-[#091222]/95 to-[#080c19]/95 p-4 sm:p-6 relative overflow-hidden shadow-[0_15px_60px_rgba(0,0,0,0.3)]`}>
 
             <div className="absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
 
@@ -506,7 +517,7 @@ export const UpgradeArtifactPage = () => {
           </section>
 
           {/* RIGHT PANEL: INVENTORY + BLUE DIAMONDS */}
-          <aside className="col-span-12 lg:col-span-3 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#101a2b]/95 to-[#080e1b]/95 p-4 relative overflow-hidden">
+          <aside className={`${mobileTab === 'cores' ? 'block' : 'hidden'} lg:block col-span-12 lg:col-span-3 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#101a2b]/95 to-[#080e1b]/95 p-4 relative overflow-hidden`}>
 
             <div className="absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
 
@@ -615,7 +626,7 @@ export const UpgradeArtifactPage = () => {
 
           </aside>
         </div>
-      </main>
+      </div>
 
       {/* CONFIRMATION MODAL */}
       {showConfirmModal && (

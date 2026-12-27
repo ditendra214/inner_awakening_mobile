@@ -30,6 +30,7 @@ export function WinterEventModal({ onClose }) {
   const { addBlueCrystals, addFitCoins, addXP } = useGame();
   const [progress, setProgress] = useState(readProgress);
   const [selectedDay, setSelectedDay] = useState(() => Math.min(5, (Math.max(0, ...readProgress().completedDays) + 1)));
+  const [mobileSection, setMobileSection] = useState('challenge'); // 'challenge' | 'gifts'
   const [notice, setNotice] = useState('');
   const day = WINTER_DAYS[selectedDay - 1];
   const lastDoneDay = Math.max(0, ...progress.completedDays);
@@ -115,7 +116,12 @@ export function WinterEventModal({ onClose }) {
 
         {notice && <div className="frost-event-notice" role="status"><Check size={15} /> {notice}<button type="button" onClick={() => setNotice('')} aria-label="Dismiss">×</button></div>}
 
-        <div className="frost-event-content">
+        <div className="frost-mobile-tabs" role="tablist" aria-label="Event sections">
+          <button type="button" role="tab" aria-selected={mobileSection === 'challenge'} className={mobileSection === 'challenge' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileSection('challenge'); }}>CHALLENGE ({progress.completedDays.length}/5)</button>
+          <button type="button" role="tab" aria-selected={mobileSection === 'gifts'} className={mobileSection === 'gifts' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileSection('gifts'); }}>GIFTS ({progress.claimedRewards.length}/4)</button>
+        </div>
+
+        <div className={`frost-event-content frost-mtab-${mobileSection}`}>
           <section className="frost-challenge-column" aria-label="Five-day workout challenge">
             <div className="frost-challenge-intro"><span>THE WINTER TRAINING PATH</span><h3>Five days.<br /><b>Four winter gifts.</b></h3><p>Pick the next open day, start its exercise, and follow the on-screen camera guide.</p></div>
             <div className="frost-day-selector" aria-label="Choose a challenge day">

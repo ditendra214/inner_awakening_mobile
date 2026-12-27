@@ -19,6 +19,7 @@ export const RankView = () => {
     displayRankInLobby,
     setDisplayRankInLobby
   } = useGame();
+  const [mobileTab, setMobileTab] = React.useState('rank'); // 'rank' | 'tiers' | 'ladder'
 
 
   // Current Rank Calculations from dynamic RP
@@ -41,7 +42,7 @@ export const RankView = () => {
   ];
 
   return (
-    <div className={`rank-view-shell w-full h-full flex flex-col bg-[#03060f] text-slate-100 select-none overflow-hidden relative font-sans ${reduceMotion ? 'rank-reduce-motion' : ''}`}>
+    <div className={`rank-view-shell rank-mtab-${mobileTab} w-full h-full flex flex-col bg-[#03060f] text-slate-100 select-none overflow-hidden relative font-sans ${reduceMotion ? 'rank-reduce-motion' : ''}`}>
       
       {/* 0. ATMOSPHERIC DEEP NEON GAME LIGHTING IN BACKGROUND */}
       <div className="absolute inset-0 bg-radial-gradient pointer-events-none opacity-60" />
@@ -60,10 +61,16 @@ export const RankView = () => {
         </button>
       </header>
 
+      <nav className="rank-mobile-tabs" aria-label="Rank sections">
+        <button type="button" className={mobileTab === 'rank' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('rank'); }}>MY RANK</button>
+        <button type="button" className={mobileTab === 'tiers' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('tiers'); }}>TIERS</button>
+        <button type="button" className={mobileTab === 'ladder' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('ladder'); }}>LADDER</button>
+      </nav>
+
       {/* ========================================================================= */}
       {/* Rank arena: selected lobby athlete, progression, and session action */}
       {/* ========================================================================= */}
-      <div className="rank-view-stage flex-1 grid gap-0 overflow-hidden relative">
+      <div className="rank-view-stage flex-1 min-h-0 grid gap-0 overflow-hidden relative">
         <div className="rank-view-wallpaper" aria-hidden="true" />
 
         <aside className="rank-ladder-panel" aria-label="Vertical rank ladder">

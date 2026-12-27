@@ -7,6 +7,7 @@ import { useGame } from '../context/GameContext';
 import { ITEM_DATABASE } from '../data/itemDatabase';
 import { VAULT_CHARACTERS } from '../data/vaultCharacters';
 import { navigationManager } from '../services/navigationManager';
+import { sound } from '../services/soundEngine';
 import { CharacterViewer3D } from '../components/CharacterViewer3D';
 import { InventoryItemArtwork } from '../components/inventory/InventoryItemArtwork';
 import './InventoryPage.css';
@@ -35,7 +36,6 @@ const formatStat = (value) => (typeof value === 'number' ? `+${value}` : value);
 
 export const InventoryPage = () => {
   const {
-    sound,
     level = 1,
     fitCoins = 0,
     attributes = {},
@@ -48,6 +48,7 @@ export const InventoryPage = () => {
   } = useGame();
 
   const [activeFilter, setActiveFilter] = useState('all');
+  const [mobileTab, setMobileTab] = useState('gear'); // 'gear' | 'loadout' | 'preview'
   const [searchQuery, setSearchQuery] = useState('');
   const [showEquippedOnly, setShowEquippedOnly] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState(ITEM_DATABASE[0]?.itemId ?? '');
@@ -164,7 +165,13 @@ export const InventoryPage = () => {
         </div>
       </header>
 
-      <main className="inventory-layout">
+      <nav className="inventory-mobile-tabs" aria-label="Inventory sections">
+        <button type="button" className={mobileTab === 'gear' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('gear'); }}>GEAR</button>
+        <button type="button" className={mobileTab === 'loadout' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('loadout'); }}>LOADOUT ({equippedCount})</button>
+        <button type="button" className={mobileTab === 'preview' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('preview'); }}>3D &amp; INTEL</button>
+      </nav>
+
+      <div className={`inventory-layout inventory-mtab-${mobileTab}`}>
         <aside className="inventory-player-column">
           <section className="inventory-glass-panel inventory-stats-panel">
             <div className="inventory-panel-heading">
@@ -259,6 +266,7 @@ export const InventoryPage = () => {
                       onClick={() => {
                         sound?.playClick?.();
                         setSelectedItemId(item.itemId);
+                        if (window.innerWidth <= 900) setMobileTab('preview');
                       }}
                       aria-pressed={selected}
                     >
@@ -328,7 +336,7 @@ export const InventoryPage = () => {
             </section>
           )}
         </aside>
-      </main>
+      </div>
 
       {toast && <div className="inventory-toast" role="status">{toast}</div>}
     </div>

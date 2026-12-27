@@ -15,6 +15,7 @@ export const PetVaultGallery = () => {
     selectedPetCompanion = 'pet_labrador', buyPetCompanion, selectPetCompanion, reduceMotion
   } = useGame();
   const [previewId, setPreviewId] = useState(selectedPetCompanion);
+  const [mobileTab, setMobileTab] = useState('stage'); // 'stage' | 'roster'
   const [notice, setNotice] = useState('');
   const selected = PET_COMPANIONS.find(pet => pet.id === previewId) || PET_COMPANIONS[0];
   const owned = petOwnedCompanions.includes(selected.id);
@@ -31,6 +32,7 @@ export const PetVaultGallery = () => {
   const inspect = pet => {
     sound.playClick();
     setPreviewId(pet.id);
+    if (window.innerWidth <= 720) setMobileTab('stage');
   };
 
   const activate = () => {
@@ -44,7 +46,11 @@ export const PetVaultGallery = () => {
   };
 
   return (
-    <section className="pet-vault-gallery" aria-label="Pet companion vault">
+    <section className={`pet-vault-gallery pet-mtab-${mobileTab}`} aria-label="Pet companion vault">
+      <div className="pet-mobile-subtabs" role="tablist" aria-label="Pet vault view">
+        <button type="button" role="tab" aria-selected={mobileTab === 'stage'} className={mobileTab === 'stage' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('stage'); }}>3D STAGE</button>
+        <button type="button" role="tab" aria-selected={mobileTab === 'roster'} className={mobileTab === 'roster' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('roster'); }}>PETS ({petOwnedCompanions.length}/{PET_COMPANIONS.length})</button>
+      </div>
       <div className="pet-vault-theater">
         <div className="pet-vault-stage">
           <div className="pet-vault-stage-lines" aria-hidden="true" />

@@ -1,7 +1,8 @@
+.rank-mobile-tabs { display: none; }
 .rank-view-shell {
   isolation: isolate;
-  min-height: 540px;
-  height: 100dvh;
+  min-height: 0;
+  height: 100%;
   background: #030816;
 }
 
@@ -522,85 +523,128 @@
 
 @media (max-width: 767px) {
   .rank-view-shell {
-    min-height: 100dvh;
-    height: auto;
-    overflow: visible;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
   }
 
   .rank-close-bar {
-    position: fixed;
-    height: 58px;
-    padding: 7px 9px;
+    position: relative;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 52px;
+    padding: max(6px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    background: rgba(3, 8, 22, 0.94);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    pointer-events: auto;
+  }
+
+  .rank-close-button {
+    width: 38px;
+    height: 38px;
+    min-height: 38px !important;
+  }
+
+  .rank-mobile-tabs {
+    position: relative;
+    z-index: 25;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 7px max(10px, env(safe-area-inset-right, 0px)) 7px max(10px, env(safe-area-inset-left, 0px));
+    background: rgba(4, 11, 26, 0.96);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+  }
+
+  .rank-mobile-tabs button {
+    min-height: 36px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    background: rgba(7, 22, 44, 0.9);
+    color: #9dc8dd;
+    font: 800 10px 'Orbitron', 'Rajdhani', sans-serif;
+    letter-spacing: 0.06em;
+  }
+
+  .rank-mobile-tabs button.is-active {
+    border-color: #ffe078;
+    background: linear-gradient(100deg, #f59e0b, #fbbf24);
+    color: #0b1120;
   }
 
   .rank-view-stage {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'avatar'
-      'ladder'
-      'dashboard';
-    overflow: visible;
-    padding-top: 54px;
-  }
-
-  .rank-view-stage > :not(.rank-view-wallpaper) {
-    grid-column: 1 / -1;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 0 max(8px, env(safe-area-inset-bottom, 0px));
   }
 
   .rank-view-wallpaper {
-    position: fixed;
+    position: absolute;
     background-position: 44% center;
   }
 
-  .rank-character-stage {
-    height: min(68vh, 620px);
-    min-height: 440px;
+  .rank-character-stage,
+  .rank-ladder-panel,
+  .rank-dashboard {
+    display: none;
   }
 
-  .rank-dashboard {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'card'
-      'goals'
-      'leaderboard'
-      'promotion'
-      'cta';
-    gap: 12px;
-    padding: 10px 14px 22px;
-    background: linear-gradient(180deg, rgba(3, 8, 21, 0.2), rgba(3, 8, 21, 0.88) 12%);
+  .rank-mtab-rank .rank-dashboard {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 10px;
+    padding: 10px 12px 12px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(3, 8, 21, 0.35), rgba(3, 8, 21, 0.92));
     backdrop-filter: none;
   }
+  .rank-mtab-rank .rank-leaderboard-panel { display: none; }
 
-  .rank-ladder-panel { margin: 0 14px; padding: 14px 12px; }
-  .rank-ladder-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rank-mtab-tiers .rank-ladder-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 10px 12px;
+    padding: 12px;
+    overflow-y: auto;
+  }
+  .rank-ladder-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .rank-ladder-list::before { display: none; }
+
+  .rank-mtab-ladder .rank-dashboard {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow-y: auto;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .rank-mtab-ladder .rank-current-card,
+  .rank-mtab-ladder .rank-goals-button,
+  .rank-mtab-ladder .rank-promotion-banner,
+  .rank-mtab-ladder .rank-workout-cta { display: none; }
+  .rank-mtab-ladder .rank-leaderboard-panel { display: block; width: 100%; }
   .rank-leaderboard-entry { grid-template-columns: 32px minmax(0, 1fr) auto; }
   .rank-leaderboard-points { grid-column: auto; }
-  .rank-goals-button { min-height: 54px; }
-
-  .rank-character-caption { top: 8px; }
+  .rank-goals-button { min-height: 50px; }
 
   .rank-view-shell .rank-current-card {
     min-height: 0;
+    width: 100%;
   }
 }
 
 @media (max-width: 480px) {
-  .rank-character-stage {
-    height: 58vh;
-    min-height: 390px;
-  }
-
-  .rank-view-shell .rank-current-card {
-    padding: 14px 12px;
-  }
-
-  .rank-view-shell .rank-current-card .rank-current-badge {
-    width: 120px;
-    height: 120px;
-  }
-
+  .rank-view-shell .rank-current-card { padding: 12px; }
+  .rank-view-shell .rank-current-card .rank-current-badge { width: 96px; height: 96px; }
   .rank-ladder-list { grid-template-columns: minmax(0, 1fr); }
 }

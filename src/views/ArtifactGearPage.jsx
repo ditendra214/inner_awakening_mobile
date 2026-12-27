@@ -6,6 +6,7 @@ import { VAULT_CHARACTERS } from '../data/vaultCharacters';
 import { CharacterViewer3D } from '../components/CharacterViewer3D';
 import { InventoryItemArtwork } from '../components/inventory/InventoryItemArtwork';
 import { navigationManager } from '../services/navigationManager';
+import { sound } from '../services/soundEngine';
 import './InventoryPage.css';
 
 export { INITIAL_ARTIFACT_CORES } from '../data/artifactGearDatabase';
@@ -23,7 +24,6 @@ const COIN_FORMAT = (amount) => (amount ?? 0).toLocaleString();
 
 export const ArtifactGearPage = () => {
   const {
-    sound,
     fitCoins = 0,
     blueCrystals = 0,
     level = 1,
@@ -35,6 +35,7 @@ export const ArtifactGearPage = () => {
   } = useGame();
 
   const [activeFilter, setActiveFilter] = useState('all');
+  const [mobileTab, setMobileTab] = useState('gear'); // 'gear' | 'loadout' | 'preview'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedArtifactId, setSelectedArtifactId] = useState(INITIAL_ARTIFACT_CORES[0]?.id ?? '');
   const activeCharacterId = selectedVaultCharacter || 'ch02';
@@ -119,7 +120,13 @@ export const ArtifactGearPage = () => {
         </div>
       </header>
 
-      <main className="inventory-layout artifact-layout">
+      <nav className="inventory-mobile-tabs artifact-mobile-tabs" aria-label="Artifact gear sections">
+        <button type="button" className={mobileTab === 'gear' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('gear'); }}>EXCHANGE</button>
+        <button type="button" className={mobileTab === 'loadout' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('loadout'); }}>OWNED ({ownedCount})</button>
+        <button type="button" className={mobileTab === 'preview' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('preview'); }}>3D &amp; BUY</button>
+      </nav>
+
+      <div className={`inventory-layout artifact-layout inventory-mtab-${mobileTab}`}>
         <aside className="inventory-player-column">
           <section className="inventory-glass-panel inventory-stats-panel">
             <div className="inventory-panel-heading">
@@ -188,7 +195,7 @@ export const ArtifactGearPage = () => {
                       type="button"
                       className={`inventory-item-card artifact-item-card rarity-${artifact.rarity.toLowerCase()} ${selected ? 'selected' : ''} ${owned ? 'artifact-owned' : ''}`}
                       style={{ '--item-delay': `${index * 35}ms` }}
-                      onClick={() => { sound?.playClick?.(); setSelectedArtifactId(artifact.id); }}
+                      onClick={() => { sound?.playClick?.(); setSelectedArtifactId(artifact.id); if (window.innerWidth <= 900) setMobileTab('preview'); }}
                       aria-pressed={selected}
                     >
                       <span className="inventory-item-quantity">{owned ? 'OWNED' : 'IN STORE'}</span>
@@ -262,7 +269,7 @@ export const ArtifactGearPage = () => {
             <section className="inventory-glass-panel inventory-item-inspector inventory-empty-inspector"><Sparkles size={24} /><span>Select a core to inspect it.</span></section>
           )}
         </aside>
-      </main>
+      </div>
 
       {toast && <div className="inventory-toast artifact-toast" role="status">{toast}</div>}
     </div>

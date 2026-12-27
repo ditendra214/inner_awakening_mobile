@@ -32,6 +32,7 @@ export const LuckySpinsPage = () => {
   } = useGame();
 
   const [isSpinning, setIsSpinning] = useState(false);
+  const [mobileTab, setMobileTab] = useState('wheel'); // 'wheel' | 'prizes' | 'history'
   const [wheelAngle, setWheelAngle] = useState(0);
   const [wonPrize, setWonPrize] = useState(null);
   const [now, setNow] = useState(Date.now());
@@ -86,48 +87,58 @@ export const LuckySpinsPage = () => {
   return (
     <div className="w-full h-full flex flex-col bg-[#050812] text-slate-100 select-none overflow-hidden">
       {/* Header */}
-      <header className="h-16 px-6 border-b border-amber-500/20 bg-[#070b16]/90 flex items-center justify-between backdrop-blur-md">
-        <div className="flex items-center space-x-4">
+      <header
+        className="shrink-0 min-h-14 px-3 sm:px-6 py-2 border-b border-amber-500/20 bg-[#070b16]/90 flex items-center justify-between gap-2 backdrop-blur-md"
+        style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top, 0px))' }}
+      >
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <button
             onClick={() => {
               sound.playClick();
               navigationManager.goBack();
             }}
-            className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 border border-slate-700/60 hover:border-amber-400 transition-all"
+            className="flex shrink-0 items-center space-x-1.5 min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 border border-slate-700/60 hover:border-amber-400 transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="font-cyber text-xs font-bold uppercase">BACK</span>
+            <span className="font-cyber text-[10px] sm:text-xs font-bold uppercase">BACK</span>
           </button>
 
-          <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(168,85,247,0.5)]">
-              <SciFiIcon name="lucky-spins" size={20} />
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(168,85,247,0.5)]">
+              <SciFiIcon name="lucky-spins" size={18} />
             </div>
-            <div>
-              <h1 className="font-cyber font-black text-base tracking-wider text-white uppercase gold-glow-text">
+            <div className="min-w-0">
+              <h1 className="font-cyber font-black text-xs sm:text-base tracking-wider text-white uppercase gold-glow-text truncate">
                 LUCKY SPINS
               </h1>
-              <p className="text-[10px] text-slate-400 font-mono">
+              <p className="hidden sm:block text-[10px] text-slate-400 font-mono truncate">
                 Daily Free Spin &amp; Pity-Guaranteed Prize Wheel
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center space-x-3">
-          <div className="px-3 py-1.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <div className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
             🪙 {(fitCoins ?? 0).toLocaleString()}
           </div>
-          <div className="px-3 py-1.5 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
+          <div className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
             💎 {(blueCrystals ?? 0).toLocaleString()}
           </div>
         </div>
       </header>
 
+      {/* Mobile Nested Tabs */}
+      <nav className="lg:hidden shrink-0 px-3 py-2 border-b border-slate-800 bg-[#060b16] grid grid-cols-3 gap-1.5" aria-label="Lucky spin sections">
+        <button type="button" className={`fh-tab-btn ${mobileTab === 'wheel' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setMobileTab('wheel'); }}>WHEEL</button>
+        <button type="button" className={`fh-tab-btn ${mobileTab === 'prizes' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setMobileTab('prizes'); }}>PRIZES</button>
+        <button type="button" className={`fh-tab-btn ${mobileTab === 'history' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setMobileTab('history'); }}>HISTORY</button>
+      </nav>
+
       {/* Main Content */}
-      <div className="flex-1 grid grid-cols-12 gap-6 p-6 overflow-y-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-4 sm:gap-6 p-3 sm:p-6 overflow-hidden" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))' }}>
         {/* Left/Center: Prize Wheel & Spin Controls */}
-        <div className="col-span-12 lg:col-span-7 flex flex-col items-center justify-center bg-[#090f1f]/90 border border-cyan-500/30 rounded-3xl p-6 relative overflow-hidden">
+        <div className={`${mobileTab === 'wheel' ? 'flex' : 'hidden'} lg:flex col-span-12 lg:col-span-7 flex-col items-center justify-center bg-[#090f1f]/90 border border-cyan-500/30 rounded-3xl p-4 sm:p-6 relative overflow-y-auto min-h-0`}>
           <div className="mb-3 flex items-center space-x-3 text-xs font-mono">
             <span className="px-3 py-1 rounded-full bg-purple-950/60 border border-purple-400/40 text-purple-200">
               Pity Guarantee: {pityCounter}/{PITY_THRESHOLD}
@@ -142,7 +153,7 @@ export const LuckySpinsPage = () => {
           <div className="w-0 h-0 border-l-[14px] border-r-[14px] border-t-[24px] border-l-transparent border-r-transparent border-t-amber-400 drop-shadow-[0_0_10px_rgba(255,194,26,0.9)] z-20 mb-[-8px]" />
 
           {/* Wheel */}
-          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full border-4 border-amber-400 shadow-[0_0_35px_rgba(24,186,250,0.35)] overflow-hidden">
+          <div className="relative w-[min(74vw,300px,42dvh)] h-[min(74vw,300px,42dvh)] sm:w-80 sm:h-80 shrink-0 rounded-full border-4 border-amber-400 shadow-[0_0_35px_rgba(24,186,250,0.35)] overflow-hidden">
             <div
               className="w-full h-full rounded-full relative"
               style={{
@@ -219,8 +230,8 @@ export const LuckySpinsPage = () => {
         </div>
 
         {/* Right: Possible Prizes & Recent Wins Ticker */}
-        <div className="col-span-12 lg:col-span-5 flex flex-col gap-4">
-          <div className="bg-[#090f1f]/90 border border-slate-800 rounded-2xl p-5">
+        <div className={`${mobileTab !== 'wheel' ? 'flex' : 'hidden'} lg:flex col-span-12 lg:col-span-5 flex-col gap-4 overflow-y-auto min-h-0`}>
+          <div className={`${mobileTab === 'prizes' ? 'block' : 'hidden'} lg:block bg-[#090f1f]/90 border border-slate-800 rounded-2xl p-4 sm:p-5`}>
             <h2 className="font-cyber text-xs font-black uppercase tracking-wider text-cyan-300 mb-3 flex items-center gap-2">
               <Gift className="w-4 h-4" />
               <span>POSSIBLE WHEEL PRIZES</span>
@@ -241,7 +252,7 @@ export const LuckySpinsPage = () => {
             </div>
           </div>
 
-          <div className="bg-[#090f1f]/90 border border-slate-800 rounded-2xl p-5 flex-1">
+          <div className={`${mobileTab === 'history' ? 'flex' : 'hidden'} lg:flex flex-col bg-[#090f1f]/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex-1 min-h-0`}>
             <h2 className="font-cyber text-xs font-black uppercase tracking-wider text-amber-300 mb-3 flex items-center gap-2">
               <Trophy className="w-4 h-4" />
               <span>RECENT WINS TICKER</span>

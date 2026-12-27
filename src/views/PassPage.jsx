@@ -71,7 +71,7 @@ export const PassPage = () => {
   ];
 
   return (
-    <main className="season-pass" aria-label="Season of Night pass">
+    <div className="season-pass" aria-label="Season of Night pass">
       <div className="season-pass__backdrop" />
       <div className="season-pass__strength-backdrop" aria-hidden="true" />
       <div className="season-pass__grain" />
@@ -184,7 +184,7 @@ export const PassPage = () => {
       )}
 
       {helpOpen && <div className="season-help-scrim" role="presentation" onClick={() => setHelpOpen(false)}><section className="season-help-dialog" role="dialog" aria-modal="true" aria-labelledby="season-help-title" onClick={(event) => event.stopPropagation()}><button className="season-help-close" aria-label="Close help" onClick={() => setHelpOpen(false)}><X /></button><div className="season-help-icon"><CircleHelp /></div><span>FIELD GUIDE</span><h2 id="season-help-title">How the pass works</h2><p>Earn Season XP through movement and missions. Reaching a tier unlocks its Free reward. Premium rewards need the Premium Pass and the same tier unlock.</p><p>Choose a reward card to inspect it, then claim each unlocked reward once. Premium Pass costs {PREMIUM_PASS_COST} Blue Crystals.</p><button className="season-help-ok" onClick={() => setHelpOpen(false)}>UNDERSTOOD</button></section></div>}
-    </main>
+    </div>
   );
 };
 

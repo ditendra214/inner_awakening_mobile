@@ -87,6 +87,8 @@ export const GameLobbyView = () => {
 
   const [activeNav, setActiveNav] = useState('inventory');
   const [topTab, setTopTab] = useState('social'); // 'social' | 'nutrition' | 'activity'
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false); // keeps mobile 3D stage unobstructed
+  const [mobileNavGroup, setMobileNavGroup] = useState('menu'); // 'menu' | 'progress'
   const [selectedRowId, setSelectedRowId] = useState(null);
   const selectedModel = selectedVaultCharacter || selectedLobbyCharacter || 'ch02';
   const [previewAnim, setPreviewAnim] = useState('Idle');
@@ -200,7 +202,7 @@ export const GameLobbyView = () => {
       ref={lobbyRootRef}
       className={`game-lobby-shell ${reduceMotion ? 'reduce-motion' : ''}`}
     >
-      <main className="game" aria-label="Inner Awakening Cyber Lobby">
+      <div className="game" aria-label="FITHUB ARENA Cyber Lobby">
         {/* 1. FULL-BLEED 3D ARENA & AVATAR STAGE */}
         <div className="scene">
           {/* The Vault-equipped character is the only lobby avatar. */}
@@ -431,6 +433,7 @@ export const GameLobbyView = () => {
                 className={`hud-mode-tab ${topTab === 'social' ? 'active' : ''}`}
                 onClick={() => {
                   sound.playClick();
+                  setMobilePanelOpen((prev) => (topTab === 'social' ? !prev : true));
                   setTopTab('social');
                 }}
               >
@@ -443,6 +446,7 @@ export const GameLobbyView = () => {
                 className={`hud-mode-tab ${topTab === 'nutrition' ? 'active' : ''}`}
                 onClick={() => {
                   sound.playClick();
+                  setMobilePanelOpen((prev) => (topTab === 'nutrition' ? !prev : true));
                   setTopTab('nutrition');
                 }}
               >
@@ -455,6 +459,7 @@ export const GameLobbyView = () => {
                 className={`hud-mode-tab ${topTab === 'activity' ? 'active' : ''}`}
                 onClick={() => {
                   sound.playClick();
+                  setMobilePanelOpen((prev) => (topTab === 'activity' ? !prev : true));
                   setTopTab('activity');
                 }}
               >
@@ -465,7 +470,7 @@ export const GameLobbyView = () => {
         </header>
 
         {/* 3. LEFT CHAMFERED MENU PANEL (Inventory, Lucky Spins, Pass, Missions, Events) */}
-        <nav className="hud-left-stack" aria-label="Main Menu">
+        <nav className={`hud-left-stack ${mobileNavGroup === 'menu' ? 'is-mobile-active' : ''}`} aria-label="Main Menu">
           <div className="hud-left-frame">
             <button
               type="button"
@@ -530,8 +535,16 @@ export const GameLobbyView = () => {
         </nav>
 
         {/* 4. RIGHT PANEL STACK (Friends / Nutrition / Activity Log + Friends Leaderboard) */}
-        <aside className="hud-right-stack" aria-label="Social and Leaderboard">
+        <aside className={`hud-right-stack ${mobilePanelOpen ? 'is-mobile-open' : ''}`} aria-label="Social and Leaderboard">
           <div className="hud-friends-card">
+            <button
+              type="button"
+              className="hud-mobile-drawer-close"
+              onClick={() => setMobilePanelOpen(false)}
+              aria-label="Close panel"
+            >
+              ×
+            </button>
             {topTab === 'social' && (
               <>
                 <div className="hud-card-header">
@@ -710,8 +723,29 @@ export const GameLobbyView = () => {
         </div>
 
         {/* 6. BOTTOM NAVIGATION BAR & START WORKOUT CTA */}
+        <div className="hud-mobile-nav-switcher" role="tablist" aria-label="Quick navigation group">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileNavGroup === 'menu'}
+            className={mobileNavGroup === 'menu' ? 'is-active' : ''}
+            onClick={() => { sound.playClick(); setMobileNavGroup('menu'); }}
+          >
+            MENU
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileNavGroup === 'progress'}
+            className={mobileNavGroup === 'progress' ? 'is-active' : ''}
+            onClick={() => { sound.playClick(); setMobileNavGroup('progress'); }}
+          >
+            GEAR &amp; RANK
+          </button>
+        </div>
+
         <footer className="hud-bottom-bar">
-          <nav className="hud-bottom-nav" aria-label="Equipment and Progression">
+          <nav className={`hud-bottom-nav ${mobileNavGroup === 'progress' ? 'is-mobile-active' : ''}`} aria-label="Equipment and Progression">
             <button
               type="button"
               className="hud-bottom-btn"
@@ -799,7 +833,7 @@ export const GameLobbyView = () => {
         >
           {toastMessage}
         </div>
-      </main>
+      </div>
 
       <SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>

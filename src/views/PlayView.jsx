@@ -46,6 +46,7 @@ export const PlayView = () => {
   const targets = WEEKLY_TARGETS[today.getDay()];
   const dayLabel = DAY_NAMES[today.getDay()];
   const [activeTab, setActiveTab] = useState('today');
+  const [activePart, setActivePart] = useState(targets[0]); // Nested sub-tab inside TODAY'S WORKOUT
   const [completedExercises, setCompletedExercises] = useState([]);
   const [resultMessage, setResultMessage] = useState('');
 
@@ -73,7 +74,7 @@ export const PlayView = () => {
   const collectedMissions = missions.filter((mission) => mission.completed);
 
   return (
-    <main className="mission-screen" aria-label="Daily workout plan and rewards">
+    <div className="mission-screen" aria-label="Daily workout plan and rewards">
       <div className="mission-screen__backdrop" aria-hidden="true" />
       <div className="mission-shell">
         <header className="mission-header">
@@ -101,9 +102,22 @@ export const PlayView = () => {
               <div className="mission-focus-banner__day"><Clock3 size={15} /><b>{dayLabel}</b><small>6 exercises</small></div>
             </section>
 
+            <nav className="mission-part-subtabs" aria-label="Today's body part targets">
+              {targets.map((part) => (
+                <button
+                  key={part}
+                  type="button"
+                  className={activePart === part ? 'is-active' : ''}
+                  onClick={() => { sound.playClick(); setActivePart(part); }}
+                >
+                  {part} (3)
+                </button>
+              ))}
+            </nav>
+
             <div className="mission-part-grid">
               {targets.map((part, partIndex) => (
-                <section className={`mission-part-panel mission-part-${part.toLowerCase()}`} key={part}>
+                <section className={`mission-part-panel mission-part-${part.toLowerCase()} ${activePart === part ? 'is-mobile-active' : ''}`} key={part}>
                   <header className="mission-part-heading"><div className="mission-part-number">0{partIndex + 1}</div><div><span>TODAY’S TARGET</span><h2>{part}</h2></div><span className="mission-part-count">3 EXERCISES</span></header>
                   <div className="mission-exercise-list">
                     {DAILY_WORKOUTS[part].map((exercise, index) => {
@@ -141,6 +155,6 @@ export const PlayView = () => {
           <button type="button" onClick={() => { sound.playClick(); setActiveTab('rewards'); }}><span>VIEW REWARDS</span><ChevronRight size={16} /></button>
         </section>
       </div>
-    </main>
+    </div>
   );
 };

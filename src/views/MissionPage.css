@@ -15,7 +15,8 @@
 }
 .mission-screen * { box-sizing: border-box; }
 .mission-screen__backdrop { position: fixed; z-index: -1; inset: 0; pointer-events: none; background-color: #06111d; background-image: linear-gradient(90deg, rgba(4, 13, 23, .05) 0%, rgba(4, 13, 23, .2) 25%, rgba(4, 13, 23, .75) 46%, rgba(4, 13, 23, .88) 100%), linear-gradient(0deg, rgba(3, 9, 17, .87), transparent 70%), url('/assets/season-strength-warrior.jpg'); background-size: 100% 100%, 100% 100%, auto 100%; background-repeat: no-repeat; background-position: center, center, left center; }
-.mission-shell { position: relative; z-index: 1; width: min(100%, 1600px); min-height: 100%; margin: 0 auto; padding: clamp(16px, 2.5vh, 28px) clamp(15px, 4vw, 64px) 72px; }
+.mission-part-subtabs { display: none; }
+.mission-shell { position: relative; z-index: 1; width: min(100%, 1600px); min-height: 100%; margin: 0 auto; padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
 .mission-header { display: grid; grid-template-columns: 94px minmax(0,1fr) auto; align-items: center; gap: clamp(12px, 2vw, 32px); min-height: 110px; margin-bottom: 17px; padding: 14px 19px; border: 1px solid rgba(53,220,255,.72); background: linear-gradient(110deg,rgba(5,15,27,.76),rgba(5,14,25,.92) 49%,rgba(4,14,25,.94)); box-shadow: 0 0 25px rgba(0,194,255,.17),inset 0 0 24px rgba(30,180,231,.07); clip-path: polygon(0 0, 96% 0, 100% 20%, 100% 100%, 3% 100%, 0 82%); }
 .mission-back-button { width: 74px; height: 70px; display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; border: 1px solid rgba(56,218,255,.62); background: linear-gradient(145deg,rgba(18,62,85,.85),rgba(5,19,33,.94)); color: #c7f6ff!important; font-size: 9px!important; font-weight: 800!important; letter-spacing: .14em; cursor: pointer; transition: box-shadow .2s,transform .2s; }
 .mission-back-button:hover,.mission-back-button:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px rgba(45,211,255,.4); outline: none; }
@@ -117,23 +118,24 @@
 .mission-empty-state { display: flex; align-items: center; gap: 8px; padding: 18px; color: #b1d4df; }
 @keyframes mission-signal { 0%,100% { opacity: .6; } 50% { opacity: 1; box-shadow: 0 0 15px #55ebff; } }
 @media (max-width: 760px) {
-  .mission-shell { padding: 10px 10px 56px; }
-  .mission-header { grid-template-columns: 52px minmax(0,1fr); gap: 9px; min-height: 95px; padding: 10px; }
-  .mission-back-button { width: 45px; height: 54px; }.mission-header h1 { font-size: 46px; }.mission-header p { font-size: 10px; }
-  .mission-header__eyebrow { font-size: 7px; letter-spacing: .1em; }.mission-generate-button { grid-column: 2; min-height: 32px; justify-self: start; padding: 0 9px; font-size: 8px!important; }
-  .mission-screen .mission-featured,.mission-screen .mission-activity-panel,.mission-screen .mission-timer,.mission-screen .mission-quest-card { padding: 13px!important; }
-  .mission-screen .mission-featured .absolute.top-0.right-0 { font-size: 7px; }
-  .mission-screen .mission-activity-panel > div:first-child > span { display: none; }
-  .mission-screen .mission-activity-panel .grid { gap: 8px; }
-  .mission-screen .mission-activity-panel .grid > div { padding: 8px; }
-  .mission-screen .mission-activity-panel .grid > div > div:first-child { flex-wrap: wrap; gap: 4px; }
-  .mission-estimate { font-size: 8px; }
-  .mission-screen .mission-quest-card { min-height: 0; }
-  .mission-screen .mission-quest-card .mission-reward-strip { align-items: flex-start; }
-  .mission-screen .mission-quest-card .mission-reward-strip > div { max-width: 58%; }
-  .mission-focus-banner { gap: 8px; padding: 10px; }.mission-focus-banner__icon { width: 35px; height: 35px; flex-basis: 35px; }.mission-focus-banner strong { font-size: 17px; }.mission-focus-banner small { font-size: 9px; }.mission-focus-banner__day { display: none; }
-  .mission-part-grid { grid-template-columns: 1fr; gap: 9px; }.mission-part-panel { padding: 8px; }.mission-part-heading h2 { font-size: 18px; }
-  .mission-exercise-card { grid-template-columns: 26px minmax(0,1fr); gap: 7px; padding: 8px; }.mission-exercise-card__order { width: 25px; height: 25px; }.mission-start-button { grid-column: 2; justify-self: start; min-height: 31px; }.mission-exercise-card h3 { font-size: 14px; }
-  .mission-reward-grid { grid-template-columns: 1fr; }.mission-tabs button { flex: 1; padding: 0 6px; font-size: 8px; }.mission-rewards-heading h2 { font-size: 20px; }
+  .mission-shell { padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); }
+  .mission-header { grid-template-columns: auto minmax(0,1fr); gap: 8px; min-height: 0; padding: 9px 10px; margin-bottom: 10px; clip-path: none; border-radius: 10px; }
+  .mission-back-button { width: 46px; height: 46px; border-radius: 8px; }.mission-header h1 { font-size: 28px; margin: 0; }.mission-header p { display: none; }
+  .mission-header__eyebrow { font-size: 8px; letter-spacing: .1em; }.mission-generate-button { grid-column: 1 / -1; min-height: 36px; width: 100%; justify-self: stretch; padding: 0 10px; font-size: 10px!important; border-radius: 8px; }
+  .mission-tabs { margin-bottom: 8px; padding: 0; }
+  .mission-tabs button { flex: 1; min-height: 38px; padding: 0 8px; font-size: 10px; }
+  .mission-part-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .mission-part-subtabs button { min-height: 36px; border: 1px solid rgba(56, 218, 255, 0.35); border-radius: 8px; background: rgba(5, 21, 38, 0.9); color: #9ad8ec; font: 800 11px 'Orbitron', 'Rajdhani', sans-serif; letter-spacing: .06em; }
+  .mission-part-subtabs button.is-active { border-color: #ffe078; background: linear-gradient(100deg, #f59e0b, #fbbf24); color: #111827; }
+  .mission-focus-banner { display: none; }
+  .mission-camera-note { font-size: 10px; padding: 8px 10px; margin-top: 8px; }
+  .mission-rewards-shortcut { display: none; }
+  .mission-part-grid { grid-template-columns: 1fr; gap: 9px; }
+  .mission-part-panel { display: none; padding: 9px; border-radius: 10px; }
+  .mission-part-panel.is-mobile-active { display: block; }
+  .mission-part-heading { min-height: 40px; padding-bottom: 7px; }
+  .mission-part-heading h2 { font-size: 18px; }
+  .mission-exercise-card { grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 9px; border-radius: 8px; }.mission-exercise-card__order { width: 26px; height: 26px; }.mission-start-button { grid-column: 2; justify-self: start; min-height: 38px; padding: 0 12px; font-size: 11px!important; border-radius: 7px; }.mission-exercise-card h3 { font-size: 15px; }.mission-exercise-card p { font-size: 11px; }
+  .mission-reward-grid { grid-template-columns: 1fr; }.mission-rewards-heading h2 { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .mission-screen *, .mission-screen *::before, .mission-screen *::after { animation-duration: .01ms!important; animation-iteration-count: 1!important; scroll-behavior: auto!important; transition-duration: .01ms!important; } }

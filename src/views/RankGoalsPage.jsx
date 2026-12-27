@@ -8,13 +8,21 @@ import './RankGoalsPage.css';
 
 export const RankGoalsPage = () => {
   const { rankScore } = useGame();
+  const [tierGroup, setTierGroup] = React.useState('all'); // 'all' | 'lower' | 'upper'
   const points = Number.isFinite(Number(rankScore)) ? Number(rankScore) : 0;
   const activeRank = getRankByPoints(points);
   const ranksAscending = FITNESS_RANKS.slice().reverse();
+  const splitIdx = Math.ceil(ranksAscending.length / 2);
+  const visibleRanks =
+    tierGroup === 'lower'
+      ? ranksAscending.slice(0, splitIdx)
+      : tierGroup === 'upper'
+        ? ranksAscending.slice(splitIdx)
+        : ranksAscending;
   const close = () => { sound.playClick(); navigationManager.goBack(); };
 
   return (
-    <main className="rank-goals-page">
+    <div className="rank-goals-page" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))' }}>
       <div className="rank-goals-wallpaper" aria-hidden="true" />
       <header className="rank-goals-topbar">
         <button type="button" className="rank-goals-back" onClick={close}><ChevronLeft size={17} /> RANK</button>
@@ -27,8 +35,14 @@ export const RankGoalsPage = () => {
           <p>Ranks are ordered from your first tier to the highest. Earn RP in missions to unlock each one.</p>
           <div className="rank-goals-current-score"><strong>{points.toLocaleString()} RP</strong><span>YOUR CURRENT SCORE · {activeRank.name}</span></div>
         </div>
+        <div className="mb-3 grid grid-cols-3 gap-1.5 sm:hidden" role="tablist" aria-label="Rank tier group">
+          <button type="button" className={`fh-tab-btn ${tierGroup === 'all' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setTierGroup('all'); }}>ALL ({ranksAscending.length})</button>
+          <button type="button" className={`fh-tab-btn ${tierGroup === 'lower' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setTierGroup('lower'); }}>E – B</button>
+          <button type="button" className={`fh-tab-btn ${tierGroup === 'upper' ? 'is-active' : ''}`} onClick={() => { sound.playClick(); setTierGroup('upper'); }}>A – TOP</button>
+        </div>
         <div className="rank-goals-list" aria-label="Ranks from lowest to highest">
-          {ranksAscending.map((rank, index) => {
+          {visibleRanks.map((rank) => {
+            const index = ranksAscending.findIndex((item) => item.id === rank.id);
             const reached = points >= rank.minRp;
             const isCurrent = rank.id === activeRank.id;
             return (
@@ -49,7 +63,7 @@ export const RankGoalsPage = () => {
           START WORKOUT <span>Earn RP in missions</span>
         </button>
       </section>
-    </main>
+    </div>
   );
 };
 

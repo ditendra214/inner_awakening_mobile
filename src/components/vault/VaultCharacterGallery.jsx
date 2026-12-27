@@ -15,6 +15,7 @@ export const VaultCharacterGallery = () => {
     buyVaultCharacter, selectVaultCharacter
   } = useGame();
   const [previewId, setPreviewId] = useState(selectedVaultCharacter);
+  const [mobileTab, setMobileTab] = useState('stage'); // 'stage' | 'roster'
   const [notice, setNotice] = useState('');
   const selected = VAULT_CHARACTERS.find(character => character.id === previewId) || VAULT_CHARACTERS[0];
   const owned = vaultOwnedCharacters.includes(selected.id);
@@ -30,6 +31,7 @@ export const VaultCharacterGallery = () => {
     sound.playClick();
     setPreviewId(character.id);
     setNotice('');
+    if (window.innerWidth <= 720) setMobileTab('stage');
   };
 
   const activate = () => {
@@ -49,7 +51,11 @@ export const VaultCharacterGallery = () => {
   };
 
   return (
-    <section className="vault-character-gallery" aria-label="Character vault">
+    <section className={`vault-character-gallery vault-mtab-${mobileTab}`} aria-label="Character vault">
+      <div className="vault-mobile-subtabs" role="tablist" aria-label="Character vault view">
+        <button type="button" role="tab" aria-selected={mobileTab === 'stage'} className={mobileTab === 'stage' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('stage'); }}>3D STAGE</button>
+        <button type="button" role="tab" aria-selected={mobileTab === 'roster'} className={mobileTab === 'roster' ? 'is-active' : ''} onClick={() => { sound.playClick(); setMobileTab('roster'); }}>ROSTER ({vaultOwnedCharacters.length}/5)</button>
+      </div>
       <div className="vault-character-theater">
         <div className="vault-theater-backdrop" aria-hidden="true" />
         <div className="vault-theater-topline"><span><i /> CHARACTER ARCHIVE</span><b><Sparkles size={13} /> IDLE PREVIEW</b></div>
